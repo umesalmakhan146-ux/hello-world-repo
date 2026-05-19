@@ -1,0 +1,548 @@
+/* ==========================================
+   CUSTOM VARIABLES & GLOBAL SETTINGS 
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-main: #0b0d12;         /* Cinematic Deep Dark */
+    --bg-card: #131722;         /* Sleek Card Background */
+    --accent-blue: #00b0ff;     /* High-Tech Neon Blue */
+    --text-primary: #f0f4f8;    /* Pure Sharp Silver */
+    --text-dim: #8fa0dd;        /* Muted Blue-Grey */
+    --neon-glow: 0 0 25px rgba(0, 176, 255, 0.6), 0 0 50px rgba(0, 176, 255, 0.3);
+    --glass-bg: rgba(19, 23, 34, 0.75);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   HEADER & STICKY NAVBAR (FIXED: Pixel-based logic)
+   ========================================== */
+.ct-header {
+    background: rgba(11, 13, 18, 0.85); 
+    border-bottom: 1px solid rgba(0, 176, 255, 0.3); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    height: 80px; /* FIXED: Responsive layout safe height */
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7); 
+}
+
+.navbar.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 24px;
+    margin: 0 auto; /* FIXED: Overlapping percentage margin completely removed */
+}
+
+.logo { 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    max-height: 10%;
+    width: auto;
+}
+
+.logo .company-name {
+    font-size: 1.5rem; 
+    font-weight: 800; 
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    line-height: 1; 
+}
+
+.logo .company-name .highlight {
+    color: var(--accent-blue, #00b0ff);
+    text-shadow: 0 0 25px rgba(0, 176, 255, 0.6); 
+}
+
+.logo .company-name:hover {
+    transform: scale(1.03); 
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav a {
+    color: var(--text-dim, #a0aec0); 
+    text-decoration: none;
+    margin-left: 35px; 
+    font-size: 1.05rem; 
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding: 4px 0; 
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar nav a:hover, 
+.navbar nav a.active {
+    color: var(--accent-blue, #00b0ff);
+    text-shadow: 0 0 15px rgba(0, 176, 255, 0.5);
+}
+
+.navbar nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-blue, #00b0ff);
+    box-shadow: 0 0 10px var(--accent-blue, #00b0ff);
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    width: 100%;
+}
+
+/* ==========================================
+   CONTACT US MAIN SECTION & LAYOUT
+   ========================================== */
+#contact-page {
+    position: relative;
+    padding: 100px 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+#contact-page::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 176, 255, 0.12) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+#contact-page::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 176, 255, 0.08) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.contact-header h2 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 30px rgba(0, 176, 255, 0.4);
+}
+
+.contact-header p {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* ==========================================
+   LEFT SIDE: INFO BOXES
+   ========================================== */
+.contact-info {
+    flex: 0.9;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 15px 40px rgba(0, 176, 255, 0.15);
+}
+
+.info-box i {
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    background: rgba(0, 176, 255, 0.08);
+    width: 60px;
+    height: 60px;
+    min-width: 60px; /* FIXED: Prevents icon container squeezing on smaller rows */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 176, 255, 0.2);
+    text-shadow: 0 0 10px rgba(0, 176, 255, 0.5);
+}
+
+.info-box h4 {
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.info-box p {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+
+/* ==========================================
+   RIGHT SIDE: CYBER FORM DESIGN
+   ========================================== */
+.contact-form-container {
+    flex: 1.1;
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 45px;
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.contact-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 30%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+    box-shadow: var(--neon-glow);
+}
+
+.fluid-glow-spot {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 176, 255, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    opacity: 0;
+}
+
+.input-group, .ct-btn-primary {
+    position: relative;
+    z-index: 2;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group label {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.input-group input,
+.input-group textarea {
+    background: rgba(11, 13, 18, 0.6);
+    border: 1px solid rgba(0, 176, 255, 0.2);
+    padding: 16px;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: rgba(143, 160, 221, 0.4);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--accent-blue);
+    background: var(--bg-card);
+    box-shadow: 0 0 15px rgba(0, 176, 255, 0.25), inset 0 0 10px rgba(0, 176, 255, 0.1);
+}
+
+.input-group textarea {
+    resize: none;
+}
+
+.ct-btn-primary {
+    width: 100%;
+    background: var(--accent-blue);
+    color: #000;
+    border: none;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: var(--neon-glow);
+    margin-top: 10px;
+}
+
+.ct-btn-primary:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 50px var(--accent-blue);
+}
+
+/* ==========================================
+   FOOTER SECTION
+   ========================================== */
+.footer {
+    background: #07090d;
+    padding: 80px 0 0px;
+    border-top: 1px solid rgba(0, 176, 255, 0.15);
+    position: relative;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 50px;
+    gap: 40px;
+}
+
+.footer-box { 
+    flex: 1; 
+    min-width: 230px; 
+}
+
+.footer-box h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.footer-box h3 { 
+    margin-bottom: 25px;
+    font-size: 1.2rem; 
+    color: #fff;
+    font-weight: 600;
+    position: relative;
+}
+
+.footer-box h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 35px;
+    height: 2px;
+    background: var(--accent-blue);
+}
+
+.footer-box p {
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.footer-box ul { 
+    list-style: none; 
+}
+
+.footer-box ul li { 
+    margin-bottom: 14px;
+}
+
+.footer-box ul li a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-box ul li a:hover { 
+    color: var(--accent-blue); 
+    padding-left: 6px;
+}
+
+.footer-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.footer-box form input {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 176, 255, 0.2);
+    padding: 14px;
+    color: #fff;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.footer-box form button {
+    background: var(--accent-blue);
+    border: none;
+    padding: 14px;
+    color: #000;
+    font-weight: 700;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.footer-box form button:hover {
+    background: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-blue);
+}
+
+/* ==========================================
+   FIXED: ADVANCED RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 992px) {
+    .contact-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .contact-info, .contact-form-container {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .ct-header {
+        height: auto;
+        padding: 15px 0;
+    }
+    .navbar.container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .navbar nav a {
+        margin: 0 12px;
+        font-size: 0.95rem;
+    }
+    #contact-page {
+        padding: 60px 0;
+    }
+    .contact-header h2 {
+        font-size: 2.3rem;
+    }
+    .contact-form-container {
+        padding: 30px 20px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
